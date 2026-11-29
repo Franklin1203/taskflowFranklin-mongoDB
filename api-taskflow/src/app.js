@@ -9,6 +9,8 @@ const teamRoutes = require("./routes/teamRoutes");
 const notFound = require("./middlewares/notFound");
 const errorHandler = require("./middlewares/errorHandler");
 
+const CORS_ORIGIN = process.env.CORS_ORIGIN || 'http://localhost:8080,http://localhost:5173';
+
 const app = express();
 
 const origenes = CORS_ORIGIN.split(',')
