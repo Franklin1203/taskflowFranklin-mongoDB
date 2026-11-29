@@ -16,6 +16,7 @@ const app = express();
 const origenes = CORS_ORIGIN.split(',')
   .map((o) => o.trim().replace(/\/$/, ''))
   .filter(Boolean);
+  
 app.use(cors({ origin: origenes, exposedHeaders: ['x-request-id'] }));
 
 app.use(express.json({limit:"100kb"})); //limita el peso de lo que pongamos en el body
