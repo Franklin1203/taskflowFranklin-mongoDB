@@ -9,8 +9,16 @@ const teamRoutes = require("./routes/teamRoutes");
 const notFound = require("./middlewares/notFound");
 const errorHandler = require("./middlewares/errorHandler");
 
+const CORS_ORIGIN = process.env.CORS_ORIGIN || 'http://localhost:8080,http://localhost:5173';
+
 const app = express();
-app.use(cors());
+
+const origenes = CORS_ORIGIN.split(',')
+  .map((o) => o.trim().replace(/\/$/, ''))
+  .filter(Boolean);
+  
+app.use(cors({ origin: origenes, exposedHeaders: ['x-request-id'] }));
+
 app.use(express.json({limit:"100kb"})); //limita el peso de lo que pongamos en el body
 
 
